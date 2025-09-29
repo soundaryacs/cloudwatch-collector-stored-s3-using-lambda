@@ -1,0 +1,28 @@
+{
+  "agent": {
+    "metrics_collection_interval": 60,
+    "run_as_user": "root",
+    "region": "auto"
+  },
+  "metrics": {
+    "append_dimensions": {
+      "AutoScalingGroupName": "$${aws:AutoScalingGroupName}",
+      "InstanceId": "$${aws:InstanceId}"
+    },
+    "metrics_collected": {
+      "cpu": { "resources": ["*"], "measurement": ["cpu_usage_idle", "cpu_usage_system", "cpu_usage_user"], "totalcpu": true },
+      "mem": { "measurement": ["mem_used_percent"] },
+      "disk": { "resources": ["*"], "measurement": ["used_percent"], "drop_device": true },
+      "net": { "resources": ["*"], "measurement": ["bytes_sent", "bytes_recv"] }
+    }
+  },
+  "logs": {
+    "logs_collected": {
+      "files": {
+        "collect_list": [
+          { "file_path": "/var/log/messages", "log_group_name": "/var/log/messages", "log_stream_name": "{instance_id}-messages" }
+        ]
+      }
+    }
+  }
+}
